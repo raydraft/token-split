@@ -43,3 +43,11 @@ unless two models in one project would look too similar; then one of them moves 
 
     python3 -m venv .venv && .venv/bin/pip install pytest
     .venv/bin/python -m pytest -q
+
+## Credits
+
+Idea, direction and complaints about the colours: raydraft. Code: Claude and Qwen, who are also the reason this tool exists.
+
+## License
+
+[0BSD](LICENSE): do whatever you want, no attribution needed.
