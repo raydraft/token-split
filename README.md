@@ -3,7 +3,9 @@
 A status line for [Claude Code](https://claude.com/claude-code) that shows which model did the work:
 output tokens per model in the current project, including subagents and local LLM workers.
 
-    Token split: Fable 5.2 102.9k (55%) · Sonnet 5.5 561 (<1%) · qwen4 83.4k (45%)
+    Token split: Fable 5.2 102.9k (55%) · qwen4 83.4k (45%) · Sonnet 5.5 561 (<1%)
+
+Models are sorted by tokens, largest first.
 
 One Python file, no dependencies. It only reads local files, writes nothing and needs no network.
 

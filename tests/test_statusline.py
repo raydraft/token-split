@@ -40,7 +40,7 @@ def test_shows_tokens_and_ratio_of_the_whole_project(write, line):
     write("current", assistant(1, "m1", out=57000), assistant(2, "m2", out=696))
     write("older/subagents/x", assistant(1, "m3", out=4))
     write("worker", assistant(1, "q1", model="qwen4", out=72263))
-    assert line() == "Token split: Fable 5.2 57.7k (44%) · qwen4 72.3k (56%)"
+    assert line() == "Token split: qwen4 72.3k (56%) · Fable 5.2 57.7k (44%)"
 
 
 def colours(write, tmp_path, *models):
@@ -90,10 +90,10 @@ def test_single_model_needs_no_percentage(write, line):
     assert line() == "Token split: Fable 5.2 1.2k"
 
 
-def test_every_model_is_listed_claude_first_then_by_tokens(write, line):
+def test_every_model_is_listed_largest_first(write, line):
     models = {"llama-4:70b": 600, "claude-haiku-5-5": 1, "qwen4": 900, "claude-opus-5-5": 500, "claude-x": 0}
     write("current", *(assistant(1, name, model=name, out=out) for name, out in models.items()))
-    assert line() == "Token split: Opus 5.5 500 (25%) · Haiku 5.5 1 (<1%) · qwen4 900 (45%) · llama-4:70b 600 (30%)"
+    assert line() == "Token split: qwen4 900 (45%) · llama-4:70b 600 (30%) · Opus 5.5 500 (25%) · Haiku 5.5 1 (<1%)"
 
 
 @pytest.mark.parametrize(

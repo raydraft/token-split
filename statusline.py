@@ -132,8 +132,7 @@ def build_line() -> str:
     used = [(model, out) for model, out in totals.items() if out]
     if not used:
         return NO_DATA
-    # Claude models first, then all others, each group by tokens.
-    used.sort(key=lambda item: (not is_claude(item[0]), -item[1]))
+    used.sort(key=lambda item: (-item[1], item[0]))  # largest first, ties by name
     total = sum(out for _, out in used)
     hues = pick_hues([model for model, _ in used])
     line = "Token split: " + " · ".join(
