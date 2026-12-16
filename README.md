@@ -26,6 +26,8 @@ To turn it off, remove the `statusLine` entry.
 
 - Claude Code passes the path of the current session transcript to the script. All `.jsonl` transcripts in that
   folder are read, so the numbers cover every session of the project.
+- Sessions in worktrees under `.claude/worktrees/` of the project count too, even after the worktree is removed.
+  Worktrees elsewhere count as separate projects.
 - One response can span several lines that repeat the same token count. Each message counts once, with its highest value.
 - Model names come from the transcripts. Claude models are shortened (`claude-fable-5-2` becomes `Fable 5.2`),
   all others appear as their server reports them.

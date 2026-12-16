@@ -56,10 +56,15 @@ def _parse_assistant(line: str):
     return None if model == "<synthetic>" else (key, model, out)
 
 
-def scan(directory: Path, deadline: float) -> tuple:
+def transcript_dirs(project: Path) -> list:
+    """The project's transcript folder plus those of its worktrees in .claude/worktrees/."""
+    return [project, *sorted(project.parent.glob(f"{project.name}--claude-worktrees-*"))]
+
+
+def scan(directories: list, deadline: float) -> tuple:
     """Map message id to (model, max output tokens); return (messages, complete)."""
     messages: dict = {}
-    for path in sorted(directory.rglob("*.jsonl")):
+    for path in (path for directory in directories for path in sorted(directory.rglob("*.jsonl"))):
         try:
             with path.open(encoding="utf-8", errors="replace") as handle:
                 for line in handle:
@@ -120,7 +125,7 @@ def build_line() -> str:
     transcript = data.get("transcript_path") if isinstance(data, dict) else None
     if not isinstance(transcript, str) or not Path(transcript).parent.is_dir():
         return NO_DATA
-    messages, complete = scan(Path(transcript).parent, time.monotonic() + 1.0)
+    messages, complete = scan(transcript_dirs(Path(transcript).parent), time.monotonic() + 1.0)
     totals: dict = {}
     for model, out in messages.values():
         totals[model] = totals.get(model, 0) + out

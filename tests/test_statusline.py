@@ -149,3 +149,20 @@ def test_works_as_a_standalone_copy(write, tmp_path):
     write("project/current", assistant(1, "m1", out=10))
     copy = shutil.copy(SCRIPT, tmp_path / "copy.py")
     assert run({"transcript_path": str(tmp_path / "project/current.jsonl")}, copy).endswith("Fable 5.2 10")
+
+
+def test_worktrees_of_the_project_are_counted(write, tmp_path):
+    """Claude Code names transcript folders after the path, so worktrees share the project's prefix."""
+    write("-home-me-app/current", assistant(1, "m1", out=100))
+    write("-home-me-app--claude-worktrees-a/w", assistant(1, "q1", model="qwen4", out=60))
+    write("-home-me-app--claude-worktrees-b-2/sub/w", assistant(1, "q2", model="qwen4", out=40))
+    assert run({"transcript_path": str(tmp_path / "-home-me-app/current.jsonl")}) == (
+        "Token split: Fable 5.2 100 (50%) · qwen4 100 (50%)"
+    )
+
+
+def test_other_projects_are_not_counted(write, tmp_path):
+    write("-home-me-app/current", assistant(1, "m1", out=100))
+    for other in ("-home-me-app-2", "-home-me-app2--claude-worktrees-a", "-home-me", "x-home-me-app--claude-worktrees-a"):
+        write(f"{other}/s", assistant(1, other, model="qwen4", out=7))
+    assert run({"transcript_path": str(tmp_path / "-home-me-app/current.jsonl")}) == "Token split: Fable 5.2 100"
